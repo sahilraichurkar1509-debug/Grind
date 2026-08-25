@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: grind-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: PYTHONUNBUFFERED
+        value: true
+    rootDir: .
+    healthCheckPath: /docs
+    autoDeploy: true
+
+  - type: web
+    name: grind-frontend
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+    rootDir: frontend
+    publicPath: dist
+    autoDeploy: true
+
+env: production
+previewEnvsEnabled: true
