@@ -2,7 +2,7 @@ services:
   - type: web
     name: grind-backend
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHONUNBUFFERED
@@ -14,6 +14,6 @@ services:
     name: grind-frontend
     runtime: node
     buildCommand: npm install && npm run build
-    startCommand: npm run preview
+    startCommand: npm run preview -- --host 0.0.0.0 --port $PORT
     rootDir: frontend
     autoDeploy: true
